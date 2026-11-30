@@ -40,11 +40,11 @@ bars:
     widgets:
       # removed: "microphone", "power_menu", "home", "active_window", "apps", "glazewm_tiling_direction",
       left: ["glazewm_workspaces"]
-      center: ["clock", "ticktick_focus"]
+      center: ["clock"]
       right: ["quick_launch", "ticktick_upcoming", "media", "button_grouper", "volume", "battery"]
 
 widgets:
-  ticktick_focus:
+  ticktick_focus: # unused: ticktick PWA no longer updates title
     type: "yasb.custom.CustomWidget"
     options:
       label: "{data}"
