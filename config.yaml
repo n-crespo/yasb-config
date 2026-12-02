@@ -44,21 +44,21 @@ bars:
       right: ["quick_launch", "ticktick_upcoming", "media", "button_grouper", "volume", "battery"]
 
 widgets:
-  ticktick_focus: # unused: ticktick PWA no longer updates title
-    type: "yasb.custom.CustomWidget"
-    options:
-      label: "{data}"
-      class_name: "ticktick-focus-widget"
-      tooltip: false
-      callbacks:
-        on_right: "exec_custom" # right click to re-run script!
-        on_left: 'exec C:\Users\nicol\.config\yasb\build\ticktick-window.exe'
-      exec_options:
-        run_cmd: 'C:\Users\nicol\.config\yasb\build\ticktick-focus.exe'
-        run_interval: 1000
-        return_format: "string"
-        hide_empty: true
-        use_shell: false
+  # ticktick_focus: # unused: ticktick PWA no longer updates title
+  #   type: "yasb.custom.CustomWidget"
+  #   options:
+  #     label: "{data}"
+  #     class_name: "ticktick-focus-widget"
+  #     tooltip: false
+  #     callbacks:
+  #       on_right: "exec_custom" # right click to re-run script!
+  #       on_left: 'exec C:\Users\nicol\.config\yasb\build\ticktick-window.exe'
+  #     exec_options:
+  #       run_cmd: 'C:\Users\nicol\.config\yasb\build\ticktick-focus.exe'
+  #       run_interval: 30000
+  #       return_format: "string"
+  #       hide_empty: true
+  #       use_shell: false
 
   ticktick_upcoming:
     type: "yasb.custom.CustomWidget"
