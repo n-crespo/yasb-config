@@ -71,7 +71,7 @@ widgets:
       tooltip_label: "{data[details]}"
       exec_options:
         run_cmd: 'C:\Users\nicol\.config\yasb\build\ticktick-upcoming.exe'
-        run_interval: 60000 # run every minute
+        run_interval: 60000 # run every minute (right click for manual update)
         return_format: "json"
         hide_empty: false
         use_shell: false
