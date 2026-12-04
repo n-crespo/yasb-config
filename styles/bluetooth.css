@@ -11,6 +11,7 @@
 /* this is the device specific icon */
 .bluetooth-widget .label,
 .bluetooth-widget .label.alt {
-  font-size: 13px;
+  margin-top: 2px;
+  font-size: 14px;
   color: var(--blue);
 }

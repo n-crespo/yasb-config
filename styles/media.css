@@ -7,9 +7,10 @@
   margin-left: 2px;
 }
 .media-widget .btn.play {
+  font-size: 9px;
+  margin-right: 1px;
   cursor: pointer;
   color: var(--subtle);
-  margin-bottom: 1px;
   font-family: "Segoe Fluent Icons";
 }
 .media-widget .btn.prev,
