@@ -245,8 +245,8 @@ widgets:
       icons:
         prev_track: ""
         next_track: ""
-        play: "󰐊"
-        pause: "󰏤"
+        play: ""
+        pause: ""
       scrolling_label:
         enabled: false # Whether to enable the scrolling label.
       callbacks:
@@ -269,10 +269,10 @@ widgets:
         show_source: true
         show_volume_slider: false
       media_menu_icons:
-        prev_track: "󰒮"
-        next_track: "󰒭"
-        play: "󰐊"
-        pause: "󰏤"
+        prev_track: ""
+        next_track: ""
+        play: ""
+        pause: ""
 
   systray:
     type: "yasb.systray.SystrayWidget"
@@ -347,26 +347,26 @@ widgets:
     type: "yasb.bluetooth.BluetoothWidget"
     options:
       tooltip: true
-      label: "{icon}{device_name}"
+      label: "<span>{icon}</span>{device_name}"
       label_no_device: ""
       label_device_separator: ""
       device_aliases:
         - name: "Nothing Ear (a)"
-          alias: "󱡏"
+          alias: ""
         - name: "Nothing Ear (3a)"
-          alias: "󱡏"
+          alias: ""
         - name: "iPhone"
-          alias: ""
+          alias: ""
         - name: "HK Onyx Studio 6"
-          alias: "󰓃"
+          alias: ""
         - name: "Zubin’s JBL 2"
-          alias: "󰴸"
+          alias: ""
         - name: "Keychron M3"
-          alias: "󰍽"
+          alias: ""
         - name: "Zubin’s Beats Pill"
-          alias: "󰴸"
+          alias: ""
       icons:
-        bluetooth_on: "" # full dot
+        bluetooth_on: "" # full dot
         bluetooth_off: ""
         bluetooth_connected: "" # full dot
       callbacks:
@@ -424,14 +424,14 @@ widgets:
       label: "<span>{wifi_icon}</span>"
       label_alt: "<span>{wifi_icon}</span> {wifi_name}"
       update_interval: 2000
-      ethernet_label: "󰈁"
+      ethernet_label: ""
       wifi_icons:
         # ["\udb82\udd2e", "\udb82\udd1f", "\udb82\udd22", "\udb82\udd25", "\udb82\udd28"]
-        - "󰤯" # 0% strength (no wifi)
-        - "󰤟" # 1-25% strength
-        - "󰤢" # 26-50% strength
-        - "󰤥" # 51-75% strength
-        - "󰤨" # 76-100% strength. Alternate theming: \uf1eb
+        - "" # 0% strength (no wifi)
+        - "" # 1-25% strength
+        - "" # 26-50% strength
+        - "" # 51-75% strength
+        - "" # 76-100% strength. Alternate theming: \uf1eb
       callbacks:
         on_middle: "exec cmd.exe /c start ms-settings:network"
         on_right: "exec cmd.exe /c start ms-actioncenter:controlcenter/wifi"
