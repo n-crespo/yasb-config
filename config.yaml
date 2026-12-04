@@ -308,17 +308,12 @@ widgets:
       label_alt: "{virtual_mem_used}" # virtual_mem_used
       update_interval: 3000
       callbacks:
-        on_left: "toggle_menu"
-        on_right: "exec cmd /c Taskmgr"
+        on_left: 'exec wt --focus "btop"'
+        on_right: "exec Taskmgr"
       memory_thresholds:
         low: 25
         medium: 50
         high: 95
-      menu:
-        enabled: true
-        show_graph: true
-        show_graph_grid: true
-        graph_history_size: 60
       progress_bar:
         enabled: true
         size: 14
@@ -371,52 +366,7 @@ widgets:
         bluetooth_connected: "" # full dot
       callbacks:
         on_right: "exec cmd.exe /c start ms-actioncenter:controlcenter/bluetooth"
-        on_left: "toggle_menu"
-      menu_config:
-        blur: true
-        round_corners: true
-        round_corners_type: "normal"
-        border_color: "System"
-        alignment: "right"
-        direction: "down"
-        offset_top: 6
-        offset_left: 0
-        labels:
-          title: "Bluetooth"
-          your_devices: "Your devices"
-          new_devices: "New devices"
-          not_connected: "Not connected"
-          connected: "Connected"
-          more_settings: "More Bluetooth settings"
-          connect: "Connect"
-          disconnect: "Disconnect"
-          connecting: "Connecting"
-          disconnecting: "Disconnecting"
-          pair: "Pair"
-          manage: "Manage"
-          power_on: "On"
-          power_off: "Off"
-        device_icons:
-          headphones: "\ue7f6"
-          headset: "\ue95b"
-          speaker: "\ue7f5"
-          phone: "\ue8ea"
-          tablet: "\ue70a"
-          laptop: "\ue7f8"
-          computer: "\ue950"
-          keyboard: "\ue765"
-          mouse: "\ue962"
-          controller: "\ue7fc"
-          watch: "\ue918"
-          camera: "\ue722"
-          generic: "\ue702"
-          battery:
-            empty: "\ueba0"
-            low: "\ueba2"
-            medium: "\ueba5"
-            high: "\ueba8"
-            full: "\uebaa"
-          scan: "\ue72c"
+        on_left: "exec cmd.exe /c start ms-actioncenter:controlcenter/bluetooth"
 
   wifi:
     type: "yasb.wifi.WifiWidget"
@@ -435,7 +385,7 @@ widgets:
       callbacks:
         on_middle: "exec cmd.exe /c start ms-settings:network"
         on_right: "exec cmd.exe /c start ms-actioncenter:controlcenter/wifi"
-        on_left: "toggle_menu"
+        on_left: "exec cmd.exe /c start ms-actioncenter:controlcenter/wifi"
 
   volume:
     type: "yasb.volume.VolumeWidget"
