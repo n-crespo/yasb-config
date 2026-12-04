@@ -16,9 +16,9 @@
 }
 .wifi-widget .widget-container .icon {
   color: var(--subtle);
-  font-size: 13px;
-  /* fix misaligned icon */
-  padding-left: -1px;
+  font-size: 15px;
+  /* Fluent's bars sit high in their glyph box */
+  margin-top: 2px;
 }
 
 /* --------- WIFI MENU --------- */
