@@ -62,12 +62,19 @@ static class TickUpcoming
     }
 
     // TickTick's "+0000" offset needs a colon before .NET will parse it.
-    static DateTime? ParseLocal(object value)
+    //
+    // All-day tasks are stored as midnight in the TASK's time zone (e.g. 2026-12-07T05:00Z for
+    // Dec 7 in New York), so converting them to local time can shift them to the wrong day.
+    // For those we want the calendar date instead: midnight in any zone from UTC-12 to UTC+11
+    // lies within 12 hours of midnight UTC on the same date, so round to the nearest UTC midnight.
+    static DateTime? ParseLocal(object value, bool isAllDay)
     {
         string text = value as string;
         if (string.IsNullOrEmpty(text)) return null;
         text = Regex.Replace(text, @"([+-]\d{2})(\d{2})$", "$1:$2");
-        return DateTimeOffset.Parse(text, CultureInfo.InvariantCulture).LocalDateTime;
+        DateTimeOffset parsed = DateTimeOffset.Parse(text, CultureInfo.InvariantCulture);
+        if (isAllDay) return DateTime.SpecifyKind(parsed.UtcDateTime.AddHours(12).Date, DateTimeKind.Local);
+        return parsed.LocalDateTime;
     }
 
     static string UtcIso(DateTime local)
@@ -116,8 +123,9 @@ static class TickUpcoming
             var dict = item as Dictionary<string, object>;
             if (dict == null) continue;
 
-            DateTime? end = ParseLocal(Get(dict, "dueDate"));
-            DateTime? start = ParseLocal(Get(dict, "startDate")) ?? end;
+            bool isAllDay = Get(dict, "isAllDay") as bool? ?? false;
+            DateTime? end = ParseLocal(Get(dict, "dueDate"), isAllDay);
+            DateTime? start = ParseLocal(Get(dict, "startDate"), isAllDay) ?? end;
             if (start == null) continue;
             if (start.Value < from || start.Value >= to) continue;
 
@@ -126,7 +134,7 @@ static class TickUpcoming
             {
                 Title = Get(dict, "title") as string ?? "",
                 Priority = PriorityName(priority == null ? 0 : Convert.ToInt32(priority)),
-                IsAllDay = Get(dict, "isAllDay") as bool? ?? false,
+                IsAllDay = isAllDay,
                 Start = start.Value,
                 End = end ?? start.Value,
                 CliOrder = order++
