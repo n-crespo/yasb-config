@@ -335,8 +335,8 @@ widgets:
   glazewm_tiling_direction:
     type: "glazewm.tiling_direction.GlazewmTilingDirectionWidget"
     options:
-      horizontal_label: ""
-      vertical_label: ""
+      horizontal_label: "\uEB56"
+      vertical_label: "\uEB57"
 
   bluetooth:
     type: "yasb.bluetooth.BluetoothWidget"
@@ -347,19 +347,19 @@ widgets:
       label_device_separator: ""
       device_aliases:
         - name: "Nothing Ear (a)"
-          alias: ""
+          alias: "\uE7F6"
         - name: "Nothing Ear (3a)"
-          alias: ""
+          alias: "\uE7F6"
         - name: "iPhone"
-          alias: ""
+          alias: "\uE8EA"
         - name: "HK Onyx Studio 6"
-          alias: ""
+          alias: "\uE7F5"
         - name: "Zubin’s JBL 2"
-          alias: ""
+          alias: "\uE7F5"
         - name: "Keychron M3"
           alias: ""
         - name: "Zubin’s Beats Pill"
-          alias: ""
+          alias: "\uE7F5"
       icons:
         bluetooth_on: "" # full dot
         bluetooth_off: ""
@@ -381,7 +381,7 @@ widgets:
         - "" # 1-25% strength
         - "" # 26-50% strength
         - "" # 51-75% strength
-        - "" # 76-100% strength. Alternate theming: \uf1eb
+        - "\uE701" # 76-100% strength. Alternate theming: \uf1eb
       callbacks:
         on_middle: "exec cmd.exe /c start ms-settings:network"
         on_right: "exec cmd.exe /c start ms-actioncenter:controlcenter/wifi"
