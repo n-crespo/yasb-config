@@ -142,7 +142,7 @@ widgets:
           priority: 7
         kill_process:
           enabled: true
-          prefix: "kill"
+          prefix: "k"
           priority: 12
         settings:
           enabled: true
