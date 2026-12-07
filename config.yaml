@@ -140,13 +140,6 @@ widgets:
           enabled: true
           prefix: ":"
           priority: 7
-        file_search:
-          enabled: true
-          prefix: "/"
-          priority: 8
-          backend: "auto"
-          show_path: true
-          show_preview: true
         kill_process:
           enabled: true
           prefix: "kill"
@@ -155,11 +148,6 @@ widgets:
           enabled: true
           prefix: "s"
           priority: 14
-        snippets:
-          enabled: true
-          prefix: ";"
-          priority: 15
-          type_delay: 200
         system_commands:
           enabled: true
           prefix: "*"
