@@ -140,7 +140,7 @@ widgets:
           priority: 5
         emoji:
           enabled: true
-          prefix: ":"
+          prefix: ";"
           priority: 7
         kill_process:
           enabled: true
