@@ -105,6 +105,8 @@ widgets:
         - keys: "alt+space"
           action: "toggle_quick_launch"
       providers:
+        snippets:
+          enabled: false
         window_switcher:
           enabled: true
           prefix: "w"
